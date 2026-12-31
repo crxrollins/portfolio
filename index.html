@@ -184,23 +184,19 @@ h2 .red{color:var(--red);font-style:italic}
 .copy-btn{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--red);background:#fff;border:1.5px solid var(--red-line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.25s;min-height:36px}
 .copy-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
 
-/* resume */
-.timeline{margin-top:40px;position:relative;padding-left:34px}
-.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--red),var(--red-line))}
-.rentry{position:relative;padding:0 0 38px}
-.rentry:last-child{padding-bottom:6px}
-.rentry::before{content:"";position:absolute;left:-34px;top:26px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--red);box-shadow:0 8px 18px -6px rgba(225,6,0,.6);z-index:1}
-.rcard{background:linear-gradient(180deg,#fff,var(--bg-soft));border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow-sm);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
-.rcard:hover{transform:translateY(-4px) rotateX(1deg);box-shadow:var(--shadow)}
-.rcard h3{margin:0;font-size:clamp(20px,2.6vw,27px);font-weight:900;letter-spacing:-.01em}
-.rcard h3 span{color:var(--red)}
-.rlogos{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.rlogo{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 15px 6px 7px;font-weight:750;font-size:14px;transition:.25s}
-.rlogo:hover{transform:translateY(-2px);border-color:var(--red-line);box-shadow:var(--shadow-sm)}
-.rlogo img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#fff}
-.duties{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
-.duty{font-size:13.5px;font-weight:600;color:var(--muted);background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:999px}
-.duty::before{content:"✦ ";color:var(--red);font-size:11px}
+/* resume: editorial role list (distinct from the project showcase above) */
+.role-list{margin-top:44px;border-top:2px solid var(--ink)}
+.rentry{display:grid;grid-template-columns:76px 1fr 1.15fr;gap:34px;padding:34px 14px;border-bottom:1px solid var(--line);border-radius:18px;transition:background .35s,transform .35s cubic-bezier(.16,1,.3,1)}
+.rentry:hover{background:linear-gradient(90deg,var(--red-soft),#fff 72%);transform:translateX(6px)}
+.rnum{font-size:52px;font-weight:900;line-height:.95;color:transparent;-webkit-text-stroke:2px var(--red)}
+.rhead h3{margin:0;font-size:clamp(22px,3vw,31px);font-weight:900;letter-spacing:-.015em;line-height:1.12}
+.rhead h3 span{color:var(--red);font-style:italic}
+.rscope{margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--red-dark);display:flex;align-items:center;gap:10px;text-transform:uppercase}
+.rscope::before{content:"";width:8px;height:8px;flex:none;background:var(--red);transform:rotate(45deg)}
+.rresp{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:15px 26px;align-content:start}
+.rresp li{position:relative;padding-left:20px;color:var(--muted);font-size:15.5px;line-height:1.55}
+.rresp li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--red);transform:rotate(45deg)}
+.rresp li b{color:var(--ink);font-weight:800}
 
 /* skills + open to */
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:38px;perspective:1200px}
@@ -277,6 +273,8 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:34px 0 calc(34p
 .to-top{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--red);padding:12px 6px}
 
 @media (max-width:1020px){
+  .rentry{grid-template-columns:64px 1fr;gap:18px 26px}
+  .rresp{grid-column:2}
   .grid{grid-template-columns:repeat(3,1fr)}
   .skills,.social-grid{grid-template-columns:repeat(2,1fr)}
   nav.main{display:none}
@@ -321,9 +319,10 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:34px 0 calc(34p
   .wrap{padding:0 17px}
   .brand small{display:none}
   .hero-cta .btn{flex:1}
-  .timeline{padding-left:28px}
-  .rentry::before{left:-28px;width:16px;height:16px;border-width:4px}
-  .rcard{padding:22px 20px}
+  .rentry{grid-template-columns:52px 1fr;gap:14px 18px;padding:26px 6px}
+  .rnum{font-size:38px}
+  .rresp{grid-column:2;grid-template-columns:1fr;gap:11px}
+  .rresp li{font-size:15px}
 }
 </style>
 </head>
@@ -333,7 +332,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:34px 0 calc(34p
   <div class="wrap hbar">
     <a class="brand" href="#top"><span class="dot"></span><span>CRX_ROLLINS<small>PORTFOLIO</small></span></a>
     <nav class="main" aria-label="Main">
-      <a href="#projects">WORKS</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a><a href="#experience">RÉSUMÉ</a><a href="#contact">CONTACT</a>
+      <a href="#projects">WORKS</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a><a href="#experience">EXPERIENCE</a><a href="#contact">CONTACT</a>
     </nav>
     <a class="btn btn-red btn-sm" href="#contact">GET IN TOUCH</a>
   </div>
@@ -396,7 +395,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:34px 0 calc(34p
         <h2>Selected <span class="red">Work</span></h2>
         <p class="sec-sub">Twenty-five named projects supported as a marketing manager, co-founder, ambassador, creator, educator, beta tester and certified trader. Filter by role to explore each kind of work.</p>
       </div>
-      <a class="resume-link" href="#experience">VIEW RÉSUMÉ →</a>
+      <a class="resume-link" href="#experience">VIEW EXPERIENCE →</a>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter projects by role">
       <button class="fbtn on" data-filter="ALL">ALL<sup>25</sup></button>
@@ -464,17 +463,17 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:34px 0 calc(34p
   </div>
 </section>
 
-<!-- RESUME -->
+<!-- EXPERIENCE & RESPONSIBILITIES -->
 <section id="experience">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <div class="sec-kicker">EXPERIENCE</div>
-        <h2>My <span class="red">Résumé</span></h2>
-        <p class="sec-sub">Experience across twenty-five named projects, from marketing management and co-founding to ambassador programs, creator campaigns, beta testing, community education and certified trading.</p>
+        <h2>Experience &amp; <span class="red">Responsibilities</span></h2>
+        <p class="sec-sub">Selected Work above shows the projects. This is the other side of it: the roles I hold and what I actually do in each one.</p>
       </div>
     </div>
-    <div class="timeline" id="timeline"></div>
+    <div class="role-list" id="roleList"></div>
   </div>
 </section>
 
@@ -615,13 +614,41 @@ var SERVICES=[
  {t:"Trading platform testing and bug finding",d:"Manual testing, bug reports and product feedback for trading platforms."}
 ];
 var RESUME=[
- {t:"Marketing <span>Manager</span>",projects:["RS Creator"],duties:["Marketing Manager"]},
- {t:"Co-founder",projects:["Creators Campus"],duties:["Co-founder"]},
- {t:"Ambassador <span>Experience</span>",projects:["Midnight","Spaace","SIXR","Foreso","Byzanlink","Bigod","Biggerz","Kindworld"],duties:["Community growth support","User onboarding assistance","Active discussion management","Project update sharing","Campaign participation support"]},
- {t:"Creator <span>Experience</span>",projects:["Bitget","KGeN","OmenX","Superior.Trade","ALPIX","MeWe","BuilderFi","1Win","Nucleus","Megapot"],extra:"and other Web3 projects",duties:["Paid promotional campaigns","Web3 content creation","Project awareness building","Community reach expansion","Social media marketing"]},
- {t:"Educator, Community Pioneer <span>&amp; Ambassador</span>",projects:["Solayer","ARO Network"],duties:["User onboarding support","Community query handling","Support message response","Content sharing and updates","Community engagement support"]},
- {t:"Certified <span>Trader</span>",projects:["Bitfunded","Binary Funded"],duties:["Certified Trader"]},
- {t:"Beta <span>Tester</span>",projects:["Catalyst"],duties:["Bug testing","Beta testing"]}
+ {t:"Marketing <span>Manager</span>",scope:"RS Creator",resp:[
+   "<b>Marketing strategy</b> and campaign planning",
+   "Building <b>creator partnerships</b>",
+   "<b>Community growth</b> and engagement",
+   "Coordinating promotional content"]},
+ {t:"Co-<span>founder</span>",scope:"Creators Campus",resp:[
+   "<b>Building</b> a creator community",
+   "<b>Growing</b> the community and its reach",
+   "Developing <b>partnerships</b>",
+   "Setting <b>content direction</b>"]},
+ {t:"<span>Ambassador</span>",scope:"8 Web3 projects",resp:[
+   "<b>Community growth</b> support",
+   "<b>User onboarding</b> assistance",
+   "Active <b>discussion management</b>",
+   "Sharing project updates and supporting campaigns"]},
+ {t:"<span>Creator</span>",scope:"10 creator partnerships",resp:[
+   "<b>Web3 content</b> creation",
+   "<b>Paid promotional</b> campaigns",
+   "<b>Social media</b> promotion",
+   "Building <b>project awareness</b> and reach"]},
+ {t:"Educator &amp; Community <span>Pioneer</span>",scope:"Solayer &amp; ARO Network",resp:[
+   "<b>User onboarding</b> support",
+   "Answering <b>community queries</b>",
+   "Sharing <b>content and updates</b>",
+   "Supporting community <b>engagement</b>"]},
+ {t:"Certified <span>Trader</span>",scope:"Bitfunded &amp; Binary Funded",resp:[
+   "Disciplined <b>crypto</b> trading",
+   "Disciplined <b>forex</b> trading",
+   "Disciplined <b>US stock</b> trading",
+   "Market research and <b>risk management</b>"]},
+ {t:"Beta <span>Tester</span>",scope:"Catalyst",resp:[
+   "<b>Trading platform</b> testing",
+   "<b>Bug finding</b> through hands-on use",
+   "Clear <b>bug reporting</b>",
+   "Product <b>feedback</b> and analysis"]}
 ];
 var SKILLS=[
  {t:"Web3 and Marketing",items:["Blockchain and cryptocurrency","DeFi and Web3 research","Content creation and copywriting","Social media and crypto marketing","Community growth and management"]},
@@ -691,13 +718,13 @@ document.getElementById("svcList").innerHTML=SERVICES.map(function(s,i){
     +'<a class="ask" href="#contact" data-topic="'+esc(s.t)+'">ASK ABOUT THIS →</a></div>';
 }).join("");
 
-/* resume */
-document.getElementById("timeline").innerHTML=RESUME.map(function(r,i){
-  var logos=r.projects.map(function(n){return '<span class="rlogo"><img src="'+logoOf(n)+'" alt="">'+esc(n)+'</span>';}).join("");
-  if(r.extra)logos+='<span class="rlogo" style="color:var(--muted)">'+esc(r.extra)+'</span>';
-  var duties=r.duties.map(function(d){return '<span class="duty">'+esc(d)+'</span>';}).join("");
-  return '<div class="rentry rv" style="--d:'+(i*0.06)+'s"><div class="rcard"><h3>'+r.t+'</h3>'
-    +'<div class="rlogos">'+logos+'</div><div class="duties">'+duties+'</div></div></div>';
+/* resume: roles & responsibilities, no repeated project logos */
+document.getElementById("roleList").innerHTML=RESUME.map(function(r,i){
+  var resp=r.resp.map(function(d){return '<li>'+d+'</li>';}).join("");
+  return '<article class="rentry rv" style="--d:'+(i*0.06)+'s">'
+    +'<div class="rnum" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</div>'
+    +'<div class="rhead"><h3>'+r.t+'</h3><div class="rscope">'+r.scope+'</div></div>'
+    +'<ul class="rresp">'+resp+'</ul></article>';
 }).join("");
 
 /* skills + open to */
